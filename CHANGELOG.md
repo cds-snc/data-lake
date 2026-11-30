@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.47.0](https://github.com/cds-snc/data-lake/compare/v1.46.0...v1.47.0) (2026-11-30)
+
+
+### Features
+
+* add GCDS CloudFront daily ETL ([#791](https://github.com/cds-snc/data-lake/issues/791)) ([cdc110e](https://github.com/cds-snc/data-lake/commit/cdc110e7507c8a9e06f664e4f8f0240d651ddfbb))
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#800](https://github.com/cds-snc/data-lake/issues/800)) ([dca3c32](https://github.com/cds-snc/data-lake/commit/dca3c32649f070f28a8db0c2688aafc901a5ff69))
+* **deps:** update all minor dependencies ([#794](https://github.com/cds-snc/data-lake/issues/794)) ([769266b](https://github.com/cds-snc/data-lake/commit/769266bf930393019afc92d7d9d7eab2050a4a14))
+* **deps:** update all minor dependencies ([#798](https://github.com/cds-snc/data-lake/issues/798)) ([59daaa1](https://github.com/cds-snc/data-lake/commit/59daaa1a4d389e5e0fa837dc898e8454adef01d6))
+* **deps:** update all non-major github action dependencies ([#795](https://github.com/cds-snc/data-lake/issues/795)) ([c359728](https://github.com/cds-snc/data-lake/commit/c359728c5d6384146f717a1fe66085a28c651c06))
+* **deps:** update all non-major github action dependencies ([#799](https://github.com/cds-snc/data-lake/issues/799)) ([f240838](https://github.com/cds-snc/data-lake/commit/f240838fc4672e94b85a2790e2ba88344a95f480))
+* **deps:** update all patch dependencies ([#793](https://github.com/cds-snc/data-lake/issues/793)) ([899df25](https://github.com/cds-snc/data-lake/commit/899df25cc14d7f45a7efaf2e6ad1a91a3ea587fd))
+* **deps:** update all patch dependencies ([#797](https://github.com/cds-snc/data-lake/issues/797)) ([f461089](https://github.com/cds-snc/data-lake/commit/f461089f1323e178f5760a5695838e983422cc26))
+* **deps:** update terraform github.com/cds-snc/terraform-modules to v14 ([#796](https://github.com/cds-snc/data-lake/issues/796)) ([1f8dcb4](https://github.com/cds-snc/data-lake/commit/1f8dcb42dc790779b65638496b07bf094fa919d8))
+
 ## [1.46.0](https://github.com/cds-snc/data-lake/compare/v1.45.5...v1.46.0) (2026-11-16)
 
 
