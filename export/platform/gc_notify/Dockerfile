@@ -1,4 +1,4 @@
-FROM public.ecr.aws/lambda/python:3.13@sha256:e0237850eecd760896365e768bac1526ea01098e325fa590e5bc735b26d5dbb9
+FROM public.ecr.aws/lambda/python:3.14@sha256:b66ec59e69fcbb794f33ed1819eb9a657708cdf03b54a8de83d2598c7d02a155
 
 RUN pip install --no-cache-dir --upgrade "pip==26.2.2"
 
