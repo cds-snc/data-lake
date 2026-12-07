@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.47.1](https://github.com/cds-snc/data-lake/compare/v1.47.0...v1.47.1) (2026-12-07)
+
+
+### Miscellaneous Chores
+
+* automated glue job sync ([#801](https://github.com/cds-snc/data-lake/issues/801)) ([946c455](https://github.com/cds-snc/data-lake/commit/946c455a91b75b9a87c4e0c46d948c4853f771d5))
+* **deps:** update all non-major github action dependencies ([#802](https://github.com/cds-snc/data-lake/issues/802)) ([d52a24e](https://github.com/cds-snc/data-lake/commit/d52a24e651255cae6824ad85c361e1c74cd7386e))
+* **deps:** update dependency boto3 to v1.44.15 ([#803](https://github.com/cds-snc/data-lake/issues/803)) ([147e09d](https://github.com/cds-snc/data-lake/commit/147e09d77bd1d7a5cbce2e241adb33845b47f7aa))
+* **deps:** update dependency python to v3.15.2 ([#804](https://github.com/cds-snc/data-lake/issues/804)) ([a454cb4](https://github.com/cds-snc/data-lake/commit/a454cb49174d90cf2962e314c421c83eccc311bb))
+* regenerate cost-and-usage-report.json for 2026-12-05 ([946c455](https://github.com/cds-snc/data-lake/commit/946c455a91b75b9a87c4e0c46d948c4853f771d5))
+* upgrade to latest Python 3.14 Docker Lambda images ([#806](https://github.com/cds-snc/data-lake/issues/806)) ([622e294](https://github.com/cds-snc/data-lake/commit/622e2940d4d761117a9722c0ca6f7b111672da9f))
+
 ## [1.47.0](https://github.com/cds-snc/data-lake/compare/v1.46.0...v1.47.0) (2026-11-30)
 
 
