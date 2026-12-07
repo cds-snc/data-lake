@@ -6,7 +6,7 @@
         "Description": "Joins the AWS Cost and Usage Report data with the Organization account tags so that cost can be viewed by business unit.",
         "Role": "arn:aws:iam::739275439843:role/service-role/AWSGlueETL-DataLake",
         "CreatedOn": "2024-11-12T16:36:58.812000+00:00",
-        "LastModifiedOn": "2026-11-02T15:08:48.299000+00:00",
+        "LastModifiedOn": "2026-12-04T14:57:43.909000+00:00",
         "ExecutionProperty": {
             "MaxConcurrentRuns": 1
         },
@@ -23,6 +23,7 @@
             "--enable-observability-metrics": "true",
             "--conf": "spark.eventLog.rolling.enabled=true --conf spark.sql.catalog.glue_catalog.glue.skip-name-validation=true",
             "--enable-glue-datacatalog": "",
+            "--scaling-profile": "disabled",
             "--job-bookmark-option": "job-bookmark-enable",
             "--job-language": "python",
             "--TempDir": "s3://aws-glue-assets-739275439843-ca-central-1/temporary/",
@@ -30,7 +31,7 @@
         },
         "MaxRetries": 0,
         "AllocatedCapacity": 20,
-        "Timeout": 30,
+        "Timeout": 60,
         "MaxCapacity": 20.0,
         "WorkerType": "G.2X",
         "NumberOfWorkers": 10,
@@ -1452,6 +1453,6 @@
                 }
             }
         },
-        "ExecutionClass": "FLEX"
+        "ExecutionClass": "STANDARD"
     }
 }
