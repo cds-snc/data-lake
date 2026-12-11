@@ -69,10 +69,15 @@ data "aws_iam_policy_document" "platform_gc_design_system_export" {
 }
 
 resource "aws_ssm_parameter" "airtable_api_key" {
-  name  = "/platform/gc-design-system/airtable-api-key"
-  type  = "SecureString"
-  value = var.airtable_api_key
-  tags  = var.core_tags
+  name             = "/platform/gc-design-system/airtable-api-key"
+  type             = "SecureString"
+  value_wo         = var.airtable_api_key
+  value_wo_version = 1
+  tags             = var.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 #
