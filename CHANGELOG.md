@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.47.2](https://github.com/cds-snc/data-lake/compare/v1.47.1...v1.47.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* switch SSM parameters to write-only ([#810](https://github.com/cds-snc/data-lake/issues/810)) ([9a98215](https://github.com/cds-snc/data-lake/commit/9a982150e2a5819396cb12288ac4e65807878bc6))
+
+
+### Miscellaneous Chores
+
+* pin Terraform AWS provider verison ([#808](https://github.com/cds-snc/data-lake/issues/808)) ([f4a2725](https://github.com/cds-snc/data-lake/commit/f4a272564537576e074ba4b53f6cead7ece5faba))
+
 ## [1.47.1](https://github.com/cds-snc/data-lake/compare/v1.47.0...v1.47.1) (2026-12-07)
 
 
