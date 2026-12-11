@@ -56,6 +56,10 @@ inputs = {
   gc_design_system_crawler_arn                = dependency.glue.outputs.platform_gc_design_system_crawler_arn
   gc_design_system_npm_crawler_name           = dependency.glue.outputs.platform_gc_design_system_npm_crawler_name
   gc_design_system_npm_crawler_arn            = dependency.glue.outputs.platform_gc_design_system_npm_crawler_arn
+
+  # Values managed in the AWS console (SSM Parameter Store)
+  airtable_api_key  = "MANAGED_IN_CONSOLE"
+  freshdesk_api_key = "MANAGED_IN_CONSOLE"
 }
 
 include {
