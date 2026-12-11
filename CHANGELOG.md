@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.47.3](https://github.com/cds-snc/data-lake/compare/v1.47.2...v1.47.3) (2026-12-11)
+
+
+### Bug Fixes
+
+* remove secrets from GitHub workflows ([#811](https://github.com/cds-snc/data-lake/issues/811)) ([4821dfe](https://github.com/cds-snc/data-lake/commit/4821dfe73f5b088bda2c1733aca0014d13cb6d23))
+
 ## [1.47.2](https://github.com/cds-snc/data-lake/compare/v1.47.1...v1.47.2) (2026-12-11)
 
 
