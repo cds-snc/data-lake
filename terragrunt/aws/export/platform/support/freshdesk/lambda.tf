@@ -38,8 +38,13 @@ data "aws_iam_policy_document" "platform_support_freshdesk_export" {
 }
 
 resource "aws_ssm_parameter" "freshdesk_api_key" {
-  name  = "/platform/support/freshdesk-api-key"
-  type  = "SecureString"
-  value = var.freshdesk_api_key
-  tags  = var.core_tags
+  name             = "/platform/support/freshdesk-api-key"
+  type             = "SecureString"
+  value_wo         = var.freshdesk_api_key
+  value_wo_version = 1
+  tags             = var.core_tags
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
