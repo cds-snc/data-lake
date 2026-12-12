@@ -99,14 +99,14 @@ jobs:
           TRUFFLEHOG_CHECKSUM: 318fd1e8af68b54f4465437208582003a5948293ea401c5c67bb55f17e4e2102
 
       - name: Configure AWS credentials using OIDC
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: arn:aws:iam::${{ vars.PROD_AWS_ACCOUNT_ID }}:role/data-lake-plan
           role-session-name: TFPlan
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Terragrunt plan buckets
-        uses: cds-snc/terraform-plan@e08baaf605af7604ca7a138b6115be6dbd2882e8 # v5.0.5
+        uses: cds-snc/terraform-plan@53eeff03689c2f21ffed8069d3a83efa1eb2552d # v5.0.6
         with:
           directory: "terragrunt/env/production/buckets"
           comment-delete: "true"
@@ -115,7 +115,7 @@ jobs:
           terragrunt: "true"
 
       - name: Terragrunt plan oidc
-        uses: cds-snc/terraform-plan@e08baaf605af7604ca7a138b6115be6dbd2882e8 # v5.0.5
+        uses: cds-snc/terraform-plan@53eeff03689c2f21ffed8069d3a83efa1eb2552d # v5.0.6
         with:
           directory: "terragrunt/env/production/oidc"
           comment-delete: "true"
@@ -124,7 +124,7 @@ jobs:
           terragrunt: "true"
 
       - name: Terragrunt plan glue
-        uses: cds-snc/terraform-plan@e08baaf605af7604ca7a138b6115be6dbd2882e8 # v5.0.5
+        uses: cds-snc/terraform-plan@53eeff03689c2f21ffed8069d3a83efa1eb2552d # v5.0.6
         with:
           directory: "terragrunt/env/production/glue"
           comment-delete: "true"
@@ -133,7 +133,7 @@ jobs:
           terragrunt: "true"
 
       - name: Terragrunt plan athena
-        uses: cds-snc/terraform-plan@e08baaf605af7604ca7a138b6115be6dbd2882e8 # v5.0.5
+        uses: cds-snc/terraform-plan@53eeff03689c2f21ffed8069d3a83efa1eb2552d # v5.0.6
         with:
           directory: "terragrunt/env/production/athena"
           comment-delete: "true"
@@ -142,7 +142,7 @@ jobs:
           terragrunt: "true"
 
       - name: Terragrunt plan alarms
-        uses: cds-snc/terraform-plan@e08baaf605af7604ca7a138b6115be6dbd2882e8 # v5.0.5
+        uses: cds-snc/terraform-plan@53eeff03689c2f21ffed8069d3a83efa1eb2552d # v5.0.6
         with:
           directory: "terragrunt/env/production/alarms"
           comment-delete: "true"
@@ -151,7 +151,7 @@ jobs:
           terragrunt: "true"
 
       - name: Terragrunt plan export
-        uses: cds-snc/terraform-plan@e08baaf605af7604ca7a138b6115be6dbd2882e8 # v5.0.5
+        uses: cds-snc/terraform-plan@53eeff03689c2f21ffed8069d3a83efa1eb2552d # v5.0.6
         with:
           directory: "terragrunt/env/production/export"
           comment-delete: "true"
@@ -160,7 +160,7 @@ jobs:
           terragrunt: "true"
 
       - name: Terragrunt plan stepfunctions
-        uses: cds-snc/terraform-plan@e08baaf605af7604ca7a138b6115be6dbd2882e8 # v5.0.5
+        uses: cds-snc/terraform-plan@53eeff03689c2f21ffed8069d3a83efa1eb2552d # v5.0.6
         with:
           directory: "terragrunt/env/production/stepfunctions"
           comment-delete: "true"
