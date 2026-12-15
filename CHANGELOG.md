@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.47.4](https://github.com/cds-snc/data-lake/compare/v1.47.3...v1.47.4) (2026-12-14)
+
+
+### Miscellaneous Chores
+
+* **deps:** update all minor dependencies ([#815](https://github.com/cds-snc/data-lake/issues/815)) ([28ceb4c](https://github.com/cds-snc/data-lake/commit/28ceb4c6d0db3e8ca7beacc41efffdf488da2b9f))
+* **deps:** update all non-major github action dependencies ([#813](https://github.com/cds-snc/data-lake/issues/813)) ([d84a1ee](https://github.com/cds-snc/data-lake/commit/d84a1eeea2d1fecf4d5753361d31e31a87a965e5))
+* **deps:** update all patch dependencies ([#814](https://github.com/cds-snc/data-lake/issues/814)) ([5e6f022](https://github.com/cds-snc/data-lake/commit/5e6f0221f8ab7faa21e3f6d28dd98f4298dea67d))
+
 ## [1.47.3](https://github.com/cds-snc/data-lake/compare/v1.47.2...v1.47.3) (2026-12-11)
 
 
