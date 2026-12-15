@@ -8,6 +8,7 @@
 The GC Notify dataset is an export of the following database tables in [Parquet format](https://parquet.apache.org/):
 
 - `inbound_numbers`: Inbound phone numbers configured for SMS services
+- `files`: Files attached to or linked from email templates
 - `jobs`: Batch jobs for email and SMS notification sending
 - `login_events`: Records of user login activity
 - `notification_history`: Historical record of all notifications
@@ -32,6 +33,13 @@ SELECT
     * 
 FROM 
     "platform_gc_notify_production"."platform_gc_notify_inbound_numbers" 
+LIMIT 10;
+
+-- Files
+SELECT
+    *
+FROM
+    "platform_gc_notify_production"."platform_gc_notify_files"
 LIMIT 10;
 
 -- Jobs
@@ -182,6 +190,7 @@ The source of this dataset is the GC Notify database tables.  To avoid any datab
 
 ```
 cds-data-lake-raw-production/platform/gc-notify/notification-canada-ca-production-cluster-YYYY-MM-DD/NotificationCanadaCaproduction/public.inbound_numbers/1/*.parquet
+cds-data-lake-raw-production/platform/gc-notify/notification-canada-ca-production-cluster-YYYY-MM-DD/NotificationCanadaCaproduction/public.files/1/*.parquet
 cds-data-lake-raw-production/platform/gc-notify/notification-canada-ca-production-cluster-YYYY-MM-DD/NotificationCanadaCaproduction/public.jobs/1/*.parquet
 cds-data-lake-raw-production/platform/gc-notify/notification-canada-ca-production-cluster-YYYY-MM-DD/NotificationCanadaCaproduction/public.login_events/1/*.parquet
 cds-data-lake-raw-production/platform/gc-notify/notification-canada-ca-production-cluster-YYYY-MM-DD/NotificationCanadaCaproduction/public.notification_history/1/*.parquet
@@ -207,6 +216,7 @@ Note that for all data except for the `notification_history` table, it is a full
 
 ```
 cds-data-lake-transformed-production/platform/gc-notify/inbound_numbers/year=YYYY/month=YYYY-MM/*.parquet
+cds-data-lake-transformed-production/platform/gc-notify/files/year=YYYY/month=YYYY-MM/*.parquet
 cds-data-lake-transformed-production/platform/gc-notify/jobs/year=YYYY/month=YYYY-MM/*.parquet
 cds-data-lake-transformed-production/platform/gc-notify/login_events/year=YYYY/month=YYYY-MM/*.parquet
 cds-data-lake-transformed-production/platform/gc-notify/notification_history/year=YYYY/month=YYYY-MM/*.parquet
@@ -227,6 +237,7 @@ cds-data-lake-transformed-production/platform/gc-notify/ft_billing/year=YYYY/mon
 Additionally, data catalog tables are created in the [`platform_gc_notify_production` database](https://github.com/cds-snc/data-lake/blob/318387c230a3ec2b271492129b8066289e7160b3/terragrunt/aws/glue/databases.tf#L11-L14):
 
 - `platform_gc_notify_inbound_numbers`: Inbound phone numbers configured for SMS services
+- `platform_gc_notify_files`: Files attached to or linked from email templates
 - `platform_gc_notify_jobs`: Batch jobs for email and SMS notification sending
 - `platform_gc_notify_login_events`: Records of user login activity
 - `platform_gc_notify_notification_history`: Historical record of all notifications

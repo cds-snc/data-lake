@@ -1,8 +1,9 @@
 # Platform / GC Notify
 
-Dataset providing GC Notify data.  There are sixteen tables as part of this dataset:
+Dataset providing GC Notify data.  There are eighteen tables as part of this dataset:
 
 - `annual_billing`: The annual free SMS limit for each Notification service
+- `files`: Files attached to or linked from email templates
 - `inbound_numbers`: Inbound phone numbers configured for SMS services
 - `jobs`: Batch jobs for email and SMS notification sending
 - `login_events`: Records of user login activity
@@ -25,6 +26,7 @@ No personally identifiable information (PII) is included as part of this dataset
 This dataset is represented in [Superset](https://superset.cds-snc.ca/) as the following Physical datasets:
 
 - `platform_gc_notify_annual_billing`
+- `platform_gc_notify_files`
 - `platform_gc_notify_inbound_numbers`
 - `platform_gc_notify_jobs`
 - `platform_gc_notify_login_events`
@@ -58,6 +60,7 @@ This dataset is exported daily from the GC Notify database's automated snapshots
 * `Location`: 
 ```
 cds-data-lake-transformed-production/platform/gc-notify/annual_billing/year=YYYY/month=YYYY-MM/*.parquet
+cds-data-lake-transformed-production/platform/gc-notify/files/year=YYYY/month=YYYY-MM/*.parquet
 cds-data-lake-transformed-production/platform/gc-notify/inbound_numbers/year=YYYY/month=YYYY-MM/*.parquet
 cds-data-lake-transformed-production/platform/gc-notify/jobs/year=YYYY/month=YYYY-MM/*.parquet
 cds-data-lake-transformed-production/platform/gc-notify/login_events/year=YYYY/month=YYYY-MM/*.parquet
@@ -94,6 +97,26 @@ Here's a descriptive list of the fields in each table:
 | free_sms_fragment_limit | integer | The number of free SMS fragments a service is entitled to each year. |
 | created_at | timestamp | Date and time when the annual billing was created. |
 | updated_at | timestamp | Date and time when the annual billing was last updated. |
+
+### Table: platform_gc_notify_files
+
+| Field | Type | Description |
+|-------|------|-------------|
+| id | uuid | Unique identifier for the file. Primary key for the table. |
+| template_id | uuid | Foreign key linking the file to an email template. |
+| service_id | uuid | Foreign key linking the file to a service. |
+| document_id | uuid | Identifier for the stored document. |
+| type | notify_file_type_enum | File type, such as an attachment, link, or template attachment. |
+| name | text | Display name of the file. |
+| mime_type | text | MIME type of the file. |
+| file_size | integer | File size in bytes. |
+| status | notify_file_status_enum | Virus scanning and upload status of the file. |
+| archived | bool | Indicates whether the file is archived. |
+| created_by_id | uuid | Foreign key referencing the user who created the file. |
+| created_at | timestamp | Date and time when the file was created. |
+| updated_at | timestamp | Date and time when the file was last updated. |
+| year | string | Partition key in the format YYYY. |
+| month | string | Partition key in the format YYYY-MM. |
 
 ### Table: platform_gc_notify_inbound_numbers
 
