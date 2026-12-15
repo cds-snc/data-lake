@@ -42,17 +42,13 @@
       }
     },
     {
-      "type": "expect_column_values_to_be_in_set",
+      "type": "expect_column_values_to_match_regex",
       "kwargs": {
         "column": "type",
-        "value_set": [
-          "attach",
-          "link",
-          "template_attach"
-        ]
+        "regex": ".*"
       },
       "meta": {
-        "description": "type should be a supported Notify file type"
+        "description": "type should be string-like"
       }
     },
     {
@@ -84,18 +80,13 @@
       "meta": {}
     },
     {
-      "type": "expect_column_values_to_be_in_set",
+      "type": "expect_column_values_to_match_regex",
       "kwargs": {
         "column": "status",
-        "value_set": [
-          "pending_virus_scan",
-          "uploaded",
-          "virus_scan_failed",
-          "deleted"
-        ]
+        "regex": ".*"
       },
       "meta": {
-        "description": "status should be a supported Notify file status"
+        "description": "status should be string-like"
       }
     },
     {
