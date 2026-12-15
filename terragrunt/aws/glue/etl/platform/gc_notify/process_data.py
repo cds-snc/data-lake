@@ -184,6 +184,8 @@ def postgres_to_spark_type(field_type: str):
         "notification_feedback_types": StringType(),
         "notification_feedback_subtypes": StringType(),
         "notification_type": StringType(),
+        "notify_file_status_enum": StringType(),
+        "notify_file_type_enum": StringType(),
         "permission_types": StringType(),
         "sms_sending_vehicle": StringType(),
         "template_type": StringType(),

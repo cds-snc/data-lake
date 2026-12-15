@@ -305,6 +305,8 @@ def test_postgres_to_spark_type():
     assert isinstance(postgres_to_spark_type("bool"), BooleanType)
     assert isinstance(postgres_to_spark_type("timestamp"), TimestampType)
     assert isinstance(postgres_to_spark_type("notification_type"), StringType)
+    assert isinstance(postgres_to_spark_type("notify_file_type_enum"), StringType)
+    assert isinstance(postgres_to_spark_type("notify_file_status_enum"), StringType)
     assert isinstance(postgres_to_spark_type("template_type"), StringType)
     assert isinstance(postgres_to_spark_type("sms_sending_vehicle"), StringType)
     # Unknown types default to StringType

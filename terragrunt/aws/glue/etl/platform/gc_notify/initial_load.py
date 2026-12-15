@@ -71,6 +71,8 @@ def postgres_to_pandas_type(field_type: str) -> str:
         "notification_feedback_types": pd.StringDtype(),
         "notification_feedback_subtypes": pd.StringDtype(),
         "notification_type": pd.StringDtype(),
+        "notify_file_status_enum": pd.StringDtype(),
+        "notify_file_type_enum": pd.StringDtype(),
         "permission_types": pd.StringDtype(),
         "sms_sending_vehicle": pd.StringDtype(),
         "template_type": pd.StringDtype(),

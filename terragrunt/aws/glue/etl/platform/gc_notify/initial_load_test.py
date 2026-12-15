@@ -126,6 +126,12 @@ def test_postgres_to_pandas_type():
     assert isinstance(postgres_to_pandas_type("boolean"), pd.BooleanDtype)
     assert postgres_to_pandas_type("timestamp") == "datetime64[ns]"
     assert isinstance(postgres_to_pandas_type("notification_type"), pd.StringDtype)
+    assert isinstance(
+        postgres_to_pandas_type("notify_file_type_enum"), pd.StringDtype
+    )
+    assert isinstance(
+        postgres_to_pandas_type("notify_file_status_enum"), pd.StringDtype
+    )
 
 
 def test_is_type_compatible():
