@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.48.0](https://github.com/cds-snc/data-lake/compare/v1.47.4...v1.48.0) (2026-12-15)
+
+
+### Features
+
+* export Notify `files` table ([#817](https://github.com/cds-snc/data-lake/issues/817)) ([b45201e](https://github.com/cds-snc/data-lake/commit/b45201eb58e44b866a0dbd641286d3a262d87282))
+
 ## [1.47.4](https://github.com/cds-snc/data-lake/compare/v1.47.3...v1.47.4) (2026-12-14)
 
 
