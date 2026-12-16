@@ -1,8 +1,8 @@
 # Platform / GC Design System / NPM
 
-Dataset providing NPM download statistics for the GC Design System components package.
+Dataset providing NPM download statistics for the GC Design System packages.
 
-Each row represents daily download statistics for the `@cdssnc/gcds-components-vue` NPM package, including download counts, dates, and metadata about when the data was collected.
+Each row represents daily download statistics for each GC Design System NPM package, including download counts, dates, and metadata about when the data was collected.
 
 This dataset is represented in [Superset](https://superset.cds-snc.ca/) as the Physical dataset: `platform_gc_design_system_npm`
 
@@ -14,7 +14,7 @@ This dataset is represented in [Superset](https://superset.cds-snc.ca/) as the P
 
 ## Provenance
 
-This dataset is exported daily from the NPM Registry API, collecting download statistics for the GC Design System Vue components package. The data provides insights into package adoption and usage trends across the Government of Canada ecosystem. More documentation on the pipeline can be found [here](../../../pipelines/platform/gc-design-system/npm.md).
+This dataset is exported daily from the NPM Registry API, collecting download statistics for the GC Design System packages. The data provides insights into package adoption and usage trends across the Government of Canada ecosystem. More documentation on the pipeline can be found [here](../../../pipelines/platform/gc-design-system/npm.md).
 
 * `Updated`: Daily at 5:00 AM UTC (Production only)
 * `Steward`: GC Design System
@@ -23,7 +23,7 @@ This dataset is exported daily from the NPM Registry API, collecting download st
 
 ## Fields
 
-All fields are sourced from the NPM Registry API and represent daily download statistics for the GC Design System package.
+All fields are sourced from the NPM Registry API and represent daily download statistics for the GC Design System packages.
 
 ### Core Fields
 
@@ -31,7 +31,7 @@ All fields are sourced from the NPM Registry API and represent daily download st
 |-------|------|-------------|
 | day | string | Download date in YYYY-MM-DD format |
 | downloads | bigint | Number of downloads for that specific day |
-| package | string | NPM package name (@cdssnc/gcds-components-vue) |
+| package | string | NPM package name (e.g. @gcds-core/components) |
 | year | bigint | Year extracted from the download date for partitioning |
 | fetched_at | string | Timestamp when data was retrieved from NPM API (ISO 8601 format) |
 
@@ -81,5 +81,5 @@ FROM "platform_gc_design_system"."platform_gc_design_system_npm";
 ## Notes
 
 - **Data Quality**: Data is fetched daily but represents complete historical data from NPM. Missing days may indicate no downloads or temporary API issues.
-- **Package Scope**: Currently tracks only the Vue components package (`@cdssnc/gcds-components-vue`). Additional packages may be added in future iterations.
+- **Package Scope**: Tracks the `@cdssnc/gcds-components-*` (React, React SSR, Vue, Angular) packages from 2023, and the `@gcds-core/*` packages (`components`, `components-react`, `components-vue`, `components-angular`, `tokens`, `css-shortcuts`, `fonts`, `create-app`) from January 1, 2026 (GCDS v1 launch).
 - **Usage Tracking**: This data complements other GC Design System analytics including [Airtable client engagement data](./airtable.md) for a complete adoption picture.
