@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.49.0](https://github.com/cds-snc/data-lake/compare/v1.48.0...v1.49.0) (2026-12-16)
+
+
+### Features
+
+* add gcds-core pkg ([#820](https://github.com/cds-snc/data-lake/issues/820)) ([06d4638](https://github.com/cds-snc/data-lake/commit/06d46385418f37f8100f3c7ccbd7bd0466c7f0e7))
+
 ## [1.48.0](https://github.com/cds-snc/data-lake/compare/v1.47.4...v1.48.0) (2026-12-15)
 
 
