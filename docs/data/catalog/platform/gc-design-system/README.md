@@ -13,7 +13,7 @@ Client and department data collected through Airtable forms, providing insights 
 - **Data Type**: Client registrations, implementation feedback
 
 ### [NPM Download Statistics](./npm.md) 
-Download statistics for the `@cdssnc/gcds-components-vue` NPM package, showing adoption trends and usage patterns.
+Download statistics for the GC Design System NPM packages (`@cdssnc/gcds-components-*` and `@gcds-core/*`), showing adoption trends and usage patterns.
 
 - **Update Frequency**: Daily (6:00 AM UTC)  
 - **Processing**: Scheduled Lambda function

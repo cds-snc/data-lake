@@ -6,7 +6,7 @@
 
 ## Description
 
-The GC Design System NPM dataset contains download statistics for the `@cdssnc/gcds-components-vue` NPM package in [JSONL format](https://jsonlines.org/). This dataset provides insights into package adoption and usage trends across the Government of Canada ecosystem.
+The GC Design System NPM dataset contains download statistics for the GC Design System NPM packages in [JSONL format](https://jsonlines.org/). This dataset provides insights into package adoption and usage trends across the Government of Canada ecosystem.
 
 The data is exported daily from the NPM Registry API and automatically registered as a queryable table in the data catalog. It can be queried in Athena as follows:
 
@@ -79,13 +79,13 @@ graph TD
 
 ### Data Source
 - **Source System**: NPM Registry API
-- **API Endpoint**: `https://api.npmjs.org/downloads/range/{start}:{end}/@cdssnc/gcds-components-vue`
-- **Package**: `@cdssnc/gcds-components-vue`
-- **Data Range**: 2024 to current year (yearly requests due to API limitations)
+- **API Endpoint**: `https://api.npmjs.org/downloads/range/{start}:{end}/{package}`
+- **Packages**: `@cdssnc/gcds-components-*` (React, React SSR, Vue, Angular) packages from 2023, and the `@gcds-core/*` packages (`components`, `components-react`, `components-vue`, `components-angular`, `tokens`, `css-shortcuts`, `fonts`, `create-app`) from January 1, 2026 (GCDS v1 launch)
+- **Data Range**: Each package's configured start year to current year (yearly requests due to API limitations)
 
 ### Export Process
 1. **Scheduled Trigger**: CloudWatch Events rule triggers Lambda daily at 5:00 AM UTC (Production only)
-2. **Data Extraction**: Lambda function fetches download statistics with yearly API calls (2024 to current year)
+2. **Data Extraction**: Lambda function fetches download statistics for each package with yearly API calls (package start year to current year)
 3. **Data Enhancement**: Raw download data is enhanced with metadata (package name, year, fetch timestamp)
 4. **Data Transformation**: Records are converted to JSONL format for efficient querying
 5. **Storage**: Data is uploaded to both raw and transformed S3 buckets under `platform/gc-design-system/npm/`

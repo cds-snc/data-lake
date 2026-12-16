@@ -18,7 +18,7 @@ class TestNPMExport:
         }
         mock_get.return_value = mock_response
 
-        result = fetch_npm_downloads_for_year(2024)
+        result = fetch_npm_downloads_for_year(2024, "@cdssnc/gcds-components-vue")
 
         assert result["package"] == "@cdssnc/gcds-components-vue"
         assert len(result["downloads"]) == 2
@@ -38,6 +38,29 @@ class TestNPMExport:
         assert "package" in result[0]
         assert "year" in result[0]
         assert "fetched_at" in result[0]
+
+    @patch(
+        "main.NPM_PACKAGES",
+        {"@cdssnc/gcds-components-vue": 2023, "@gcds-core/tokens": 2026},
+    )
+    @patch("main.datetime")
+    @patch("main.fetch_npm_downloads_for_year")
+    def test_fetch_all_npm_data_respects_package_start_year(
+        self, mock_fetch_year, mock_datetime
+    ):
+        mock_datetime.now.return_value.year = 2026
+        mock_fetch_year.return_value = {"downloads": []}
+
+        fetch_all_npm_data()
+
+        calls = [c.args for c in mock_fetch_year.call_args_list]
+        assert calls == [
+            (2023, "@cdssnc/gcds-components-vue"),
+            (2024, "@cdssnc/gcds-components-vue"),
+            (2025, "@cdssnc/gcds-components-vue"),
+            (2026, "@cdssnc/gcds-components-vue"),
+            (2026, "@gcds-core/tokens"),
+        ]
 
     @patch("main.boto3.client")
     @patch("main.fetch_all_npm_data")

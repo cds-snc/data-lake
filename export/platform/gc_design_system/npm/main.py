@@ -14,14 +14,23 @@ S3_BUCKET_NAME_RAW = os.environ.get("S3_BUCKET_NAME_RAW")
 S3_OBJECT_PREFIX = os.environ.get("S3_OBJECT_PREFIX")
 GLUE_CRAWLER_NAME = os.environ.get("GLUE_CRAWLER_NAME")
 
-# NPM package configuration
-NPM_PACKAGES = [
-    "@cdssnc/gcds-components-react",
-    "@cdssnc/gcds-components-vue", 
-    "@cdssnc/gcds-components-angular",
-    "@cdssnc/gcds-components-react-ssr"
-]
-START_YEAR = 2023  # Package start year
+# NPM package configuration: package name -> first year to fetch download data for.
+# The NPM API zero-fills days before a package existed, so start years prevent
+# fetching meaningless history. @gcds-core packages start at the GCDS v1 launch.
+NPM_PACKAGES = {
+    "@cdssnc/gcds-components-react": 2023,
+    "@cdssnc/gcds-components-vue": 2023,
+    "@cdssnc/gcds-components-angular": 2023,
+    "@cdssnc/gcds-components-react-ssr": 2023,
+    "@gcds-core/components": 2026,
+    "@gcds-core/components-angular": 2026,
+    "@gcds-core/components-vue": 2026,
+    "@gcds-core/components-react": 2026,
+    "@gcds-core/tokens": 2026,
+    "@gcds-core/css-shortcuts": 2026,
+    "@gcds-core/fonts": 2026,
+    "@gcds-core/create-app": 2026,
+}
 
 
 def fetch_npm_downloads_for_year(year, package_name):
@@ -34,7 +43,9 @@ def fetch_npm_downloads_for_year(year, package_name):
     if year == current_year:
         end_date = datetime.now().strftime("%Y-%m-%d")
 
-    url = f"https://api.npmjs.org/downloads/range/{start_date}:{end_date}/{package_name}"
+    url = (
+        f"https://api.npmjs.org/downloads/range/{start_date}:{end_date}/{package_name}"
+    )
 
     response = requests.get(url)
     response.raise_for_status()
@@ -46,8 +57,8 @@ def fetch_all_npm_data():
     current_year = datetime.now().year
     all_data = []
 
-    for package_name in NPM_PACKAGES:
-        for year in range(START_YEAR, current_year + 1):
+    for package_name, start_year in NPM_PACKAGES.items():
+        for year in range(start_year, current_year + 1):
             try:
                 year_data = fetch_npm_downloads_for_year(year, package_name)
 
@@ -63,7 +74,7 @@ def fetch_all_npm_data():
                 logger.error(error_msg)
                 # Continue with other packages/years instead of failing completely
                 continue
-            
+
         logger.info("Fetched NPM data for package %s", package_name)
 
     return all_data
