@@ -1,4 +1,4 @@
 great_expectations==1.25.0
 numpy==2.5.5
-awswrangler==3.18.0
+awswrangler==3.19.0
 pandas==2.3.3
