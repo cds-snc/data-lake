@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.49.0](https://github.com/cds-snc/data-lake/compare/v1.48.0...v1.49.0) (2026-12-29)
+
+
+### Features
+
+* add gcds-core pkg ([#820](https://github.com/cds-snc/data-lake/issues/820)) ([06d4638](https://github.com/cds-snc/data-lake/commit/06d46385418f37f8100f3c7ccbd7bd0466c7f0e7))
+
+
+### Miscellaneous Chores
+
+* **deps:** update all minor dependencies ([#824](https://github.com/cds-snc/data-lake/issues/824)) ([4b75e26](https://github.com/cds-snc/data-lake/commit/4b75e261ebbb48bd05625ca08292a3dec2611a18))
+* **deps:** update all non-major github action dependencies ([#822](https://github.com/cds-snc/data-lake/issues/822)) ([690ce5b](https://github.com/cds-snc/data-lake/commit/690ce5b618cf1c19241fbaeb1d500b30c454b8c8))
+* **deps:** update all non-major github action dependencies ([#826](https://github.com/cds-snc/data-lake/issues/826)) ([6bab28a](https://github.com/cds-snc/data-lake/commit/6bab28a485251424637c680f4d95fa41155a0dba))
+* **deps:** update all patch dependencies ([#823](https://github.com/cds-snc/data-lake/issues/823)) ([bbacaf1](https://github.com/cds-snc/data-lake/commit/bbacaf182ca305578c961d2f0f6877bd18485dbb))
+* **deps:** update dependency google-auth to v2.63.7 ([#825](https://github.com/cds-snc/data-lake/issues/825)) ([9a419b8](https://github.com/cds-snc/data-lake/commit/9a419b8ff2641f827ee9f0c9f606fb5a69076c20))
+
 ## [1.48.0](https://github.com/cds-snc/data-lake/compare/v1.47.4...v1.48.0) (2026-12-15)
 
 
